@@ -1,14 +1,47 @@
-@import url("https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600&display=swap");
+@font-face {
+  font-family: "Alegreya Sans";
+  src: url("assets/fonts/alegreya-sans-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Alegreya Sans";
+  src: url("assets/fonts/alegreya-sans-500.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Alegreya Sans";
+  src: url("assets/fonts/alegreya-sans-700.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Marcellus";
+  src: url("assets/fonts/marcellus-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
 
 :root {
   --bg-base: #1b813e;
-  --panel-bg: rgba(255, 255, 255, 0.05);
+  --panel-bg: rgba(8, 36, 16, 0.16);
   --text-main: #fff8f6;
   --text-muted: rgba(248, 248, 242, 0.78);
-  --line-soft: rgba(248, 248, 242, 0.18);
+  --line-soft: rgba(235, 247, 220, 0.14);
   --accent: #ebf7dc;
   --shadow: rgba(7, 26, 13, 0.22);
-  --content-width: 60rem;
+  --content-width: 42rem;
+  --font-body: "Alegreya Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-title: "Marcellus", Georgia, "Times New Roman", serif;
+  --font-title-weight: 400;
 }
 
 * {
@@ -20,12 +53,13 @@ html {
 }
 
 body {
+  --sunrays-width: min(62rem, 118vw);
+  --sunrays-y: clamp(-15rem, calc(var(--sunrays-width) * -0.21), -8rem);
   position: relative;
-  isolation: isolate;
   margin: 0;
   min-height: 100vh;
-  font-family: "Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
-  line-height: 1.9;
+  font-family: var(--font-body);
+  line-height: 1.4;
   color: var(--text-main);
   background-color: var(--bg-base);
   background-image:
@@ -47,12 +81,30 @@ body {
       rgb(255 210 120 / 0.00) 18%,
       rgb(0 0 0 / 0.08) 62%,
       rgb(0 0 0 / 0.18) 100%
-    );
-  background-repeat: no-repeat;
-  background-size: 100% 100%, 100% 100%, 100% 100%;
+    ),
+    linear-gradient(rgb(27 129 62 / 0.88), rgb(27 129 62 / 0.88)),
+    url("assets/img/sunrays-01.png");
+  background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, no-repeat;
+  background-position:
+    0 0,
+    0 0,
+    0 0,
+    0 0,
+    center var(--sunrays-y);
+  background-size:
+    100% 100%,
+    100% 100%,
+    100% 100%,
+    100% 100%,
+    var(--sunrays-width) auto;
+  background-blend-mode:
+    normal,
+    normal,
+    normal,
+    normal,
+    hard-light;
   text-rendering: optimizeLegibility;
   overflow-x: clip; /* filet de sécurité contre les scrollbars horizontales */
-
 }
 
 body::before {
@@ -62,7 +114,7 @@ body::before {
   height: min(44rem, 58vh);
   pointer-events: none;
   z-index: 0;
-  opacity: 0.95;
+  opacity: 0.72;
   background:
     radial-gradient(
       ellipse 11vw 44vh at 8% -10%,
@@ -122,10 +174,10 @@ a:focus-visible {
 }
 
 .page-logo {
-  position: absolute;
-  top: 1.9rem;
-  right: calc(-1 * min(5.6rem, var(--shell-gutter)));
-  width: clamp(16rem, 27vw, 21rem);
+  position: absolute;  
+  top: 6.3rem;
+  right: calc(1 * min(2.6rem, var(--shell-gutter)));
+  width: clamp(8rem, 27vw, 10rem);
   height: auto;
   pointer-events: none;
   z-index: -99;
@@ -139,8 +191,7 @@ a:focus-visible {
 }
 
 .intro {
-  padding: 2rem 0 3rem;
-  padding-right: clamp(14rem, 24vw, 16rem);
+  padding: 2.4rem 0 3.8rem;
 }
 
 .site-kicker {
@@ -160,21 +211,39 @@ h3 {
 
 h1 {
   margin: 0;
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: clamp(2.6rem, 6vw, 4.8rem);
+  font-family: var(--font-title);
+  font-weight: var(--font-title-weight);
+  font-size: clamp(3rem, 6.4vw, 4.3rem);
   letter-spacing: 0.01em;
   text-shadow: 0 2px 18px rgba(10, 32, 16, 0.14);
 }
 
 .intro-line {
-  margin: 1.4rem 0 0;
-  color: var(--text-main);
-  font-size: 1.12rem;
-  font-weight: 500;
+  margin: 1.35rem 0 0;
+  font-size: 1.24rem;
+  line-height: 1.5;
+  font-weight: 700;
+  text-align: justify;
+}
+
+.intro-line::after {
+  content: "";
+  display: block;
+  width: 8rem;
+  height: 1px;
+  margin-top: 1.5rem;
+  background: linear-gradient(
+    90deg,
+    rgb(255 255 255 / 0.30) 0%,
+    rgb(255 255 255 / 0.12) 70%,
+    rgb(255 255 255 / 0) 100%
+  );
 }
 
 .reading-flow {
-  font-size: 1.12rem;
+  font-size: 1.3rem;
+  line-height: 1.5;
+  position: relative;
 }
 
 .reading-flow section + section {
@@ -182,7 +251,7 @@ h1 {
 }
 
 .reading-flow p {
-  margin: 0 0 1.4rem;
+  margin: 0 0 1.65rem;
   text-wrap: pretty;
   text-align: justify;
   text-justify: inter-word;
@@ -190,13 +259,14 @@ h1 {
 
 .reading-flow h2 {
   margin: 3.2rem 0 1rem;
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--font-title);
+  font-weight: var(--font-title-weight);
   font-size: 1.85rem;
 }
 
 .reading-flow h3 {
   margin: 2.2rem 0 0.65rem;
-  font-family: "Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-family: var(--font-body);
   font-size: 1.34rem;
   color: var(--accent);
   font-weight: 600;
@@ -207,13 +277,9 @@ h1 {
   padding: 1.5rem 1.35rem;
   background: var(--panel-bg);
   border: 1px solid var(--line-soft);
-  border-radius: 0.9rem;
-  box-shadow: 0 10px 24px rgba(7, 26, 13, 0.08);
+  border-radius: 0.9rem;  
+  box-shadow: 0 12px 28px rgba(7, 26, 13, 0.12);
   backdrop-filter: blur(2px);
-}
-
-.reading-flow {
-  position: relative;
 }
 
 .session-block h3 {
@@ -260,6 +326,21 @@ h1 {
 }
 
 @media (max-width: 640px) {
+  body {
+    background-position:
+      0 0,
+      0 0,
+      0 0,
+      0 0,
+      center -3rem;
+    background-size:
+      100% 100%,
+      100% 100%,
+      100% 100%,
+      100% 100%,
+      135% auto;
+  }
+
   .page-shell {
     width: min(calc(100% - 1.5rem), var(--content-width));
     padding-top: 2.75rem;
@@ -283,7 +364,7 @@ h1 {
 
   .reading-flow {
     font-size: 1.04rem;
-    line-height: 1.8;
+    line-height: 1.4;
   }
 
   .session-block {
