@@ -9,7 +9,6 @@
 - Tout le contenu public est servi depuis `pub/`
 - Le dépôt Git pourra être synchronisé directement sur le serveur
 - Le contenu source éditorial reste dans `content/`
-- les patchs de fichiers sont à envoyer un par un à cause d'un pb d'intégration de CLine avec mon éditeur
 
 ## À réévaluer plus tard
 

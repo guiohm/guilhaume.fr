@@ -1,4 +1,5 @@
-- Le but est de générer un site web simple, avec HTML clair que je peux éditer moi-même.
-- Ce site va me servir à communiquer mon activité d'accompagnement et soins énergétiques. Sorte de site vitrine, mais très minimaliste, épuré.
-- Le contenu rédactionnel est dans le fichier "Site Internet.md"
-- les patchs de fichiers sont à envoyer un par un à cause d'un pb d'intégration de CLine avec mon éditeur
+# Instructions
+
+Les règles Cline du projet sont désormais centralisées dans `.clinerules/instructions.md`.
+
+Ce fichier n'est plus la source principale des consignes de travail afin d'éviter les doublons.

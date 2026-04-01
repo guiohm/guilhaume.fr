@@ -7,6 +7,7 @@ Squelette de site vitrine statique, minimaliste, sans framework front et avec tr
 - `pub/` : tout ce qui est public et servi par le serveur web
 - `content/` : contenu source et documents de travail
 - `README.md` : notes projet et déploiement
+- `.clinerules/instructions.md` : règles et workflow Cline spécifiques à ce dépôt
 
 ## Développement local
 
