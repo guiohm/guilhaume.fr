@@ -52,3 +52,5 @@ python -m http.server 8130 --directory /home/guiohm/git/perso/guilhaume.fr/site-
 
 - Cette section peut accueillir des notes courtes, stables et utiles à Cline, même si elles ne relèvent pas directement de la documentation humaine du projet.
 - Éviter d’y stocker des notes temporaires, des journaux de tâche ou des détails trop fins.
+- Test minimal de patch multi-fichiers réussi le 2026-04-02 sur `.clinerules/instructions.md` et `content/todo.md`.
+- Continuer à rester prudent et à revalider cela sur des changements plus substantiels.

@@ -39,6 +39,7 @@
   --accent: #ebf7dc;
   --shadow: rgba(7, 26, 13, 0.22);
   --content-width: 42rem;
+  --header-width: 50rem;
   --font-body: "Alegreya Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
   --font-title: "Marcellus", Georgia, "Times New Roman", serif;
   --font-title-weight: 400;
@@ -165,23 +166,28 @@ a:focus-visible {
 }
 
 .page-shell {
-  --shell-gutter: max(1rem, calc((100vw - var(--content-width)) / 2));
   position: relative;
   z-index: 1;
-  width: min(calc(100% - 2rem), var(--content-width));
-  margin: 0 auto;
-  padding: 4rem 0 3rem;
-}
-
-.intro,
-.reading-flow,
-.site-footer {
   width: 100%;
   margin: 0 auto;
+  padding: 4rem 1rem 3rem;
 }
 
 .intro {
-  padding: 2.4rem 0 3.8rem;
+  --intro-offset: clamp(
+    0px,
+    calc((100% - var(--content-width)) / 2),
+    calc((var(--header-width) - var(--content-width)) / 2)
+  );
+  width: min(100%, var(--header-width));
+  margin: 0 auto;
+  padding: 2.4rem 0 3.8rem var(--intro-offset);
+}
+
+.reading-flow,
+.site-footer {
+  width: min(100%, var(--content-width));
+  margin: 0 auto;
 }
 
 .site-kicker {
@@ -203,7 +209,7 @@ h1 {
   margin: 0;
   font-family: var(--font-title);
   font-weight: var(--font-title-weight);
-  font-size: clamp(3rem, 6.4vw, 4.3rem);
+  font-size: clamp(3.45rem, 11vw, 4.9rem);
   letter-spacing: 0.01em;
   text-shadow: 0 2px 18px rgba(10, 32, 16, 0.14);
 }
@@ -211,8 +217,8 @@ h1 {
 .site-title {
   /* Réglages rapides du logo dans le mot */
   --site-title-logo-size: 1em;
-  --site-title-logo-space-left: -0.65rem;
-  --site-title-logo-space-right: -0.75rem;
+  --site-title-logo-space-left: -0.9rem;
+  --site-title-logo-space-right: -0.85rem;
   --site-title-logo-offset-y: 0.12em;
 }
 
@@ -249,6 +255,7 @@ h1 {
   line-height: 1.5;
   font-weight: 700;
   text-align: justify;
+  text-wrap: balance;
 }
 
 .intro-line::after {
@@ -367,7 +374,8 @@ h1 {
   }
 
   .page-shell {
-    width: min(calc(100% - 1.5rem), var(--content-width));
+    padding-right: 0.75rem;
+    padding-left: 0.75rem;
     padding-top: 2.75rem;
   }
 
@@ -377,11 +385,11 @@ h1 {
     padding-right: 0;
   }
 
-  .site-title {
-    --site-title-logo-size: 0.82em;
-    --site-title-logo-space-left: 0;
-    --site-title-logo-space-right: 0;
-    font-size: clamp(2.15rem, 10.8vw, 3rem);
+.site-title {
+    --site-title-logo-size: 1em;
+    --site-title-logo-space-left: -0.55rem;
+    --site-title-logo-space-right: -0.55rem;
+    font-size: clamp(2.45rem, 12vw, 3.5rem);
   }
 
   .reading-flow {
