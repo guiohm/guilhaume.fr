@@ -45,6 +45,7 @@ python -m http.server 8130 --directory /home/guiohm/git/perso/guilhaume.fr/site-
 
 - Quand une tâche aboutit à un état propre et durable, proposer dans la réponse finale s’il est pertinent de faire un commit.
 - Si un commit est recommandé, proposer le périmètre, un message de commit et, si utile, une commande `git`.
+- Si un commit est recommandé, préférer afficher la commande complète sous la forme `git add ... && git commit -m "..."`.
 - Ne pas faire de commit automatique.
 - Préfixer les messages de commit par `eveil-solaire: `.
 
