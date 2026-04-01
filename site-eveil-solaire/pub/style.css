@@ -32,8 +32,8 @@
 
 :root {
   --bg-base: #1b813e;
-  --panel-bg: rgba(8, 36, 16, 0.16);
-  --text-main: #fff8f6;
+  --panel-bg: rgba(8, 36, 16, 0.36);
+  --text-main: #ffffff;
   --text-muted: rgba(248, 248, 242, 0.78);
   --line-soft: rgba(235, 247, 220, 0.14);
   --accent: #ebf7dc;
@@ -173,16 +173,6 @@ a:focus-visible {
   padding: 4rem 0 3rem;
 }
 
-.page-logo {
-  position: absolute;  
-  top: 6.3rem;
-  right: calc(1 * min(2.6rem, var(--shell-gutter)));
-  width: clamp(8rem, 27vw, 10rem);
-  height: auto;
-  pointer-events: none;
-  z-index: -99;
-}
-
 .intro,
 .reading-flow,
 .site-footer {
@@ -216,6 +206,41 @@ h1 {
   font-size: clamp(3rem, 6.4vw, 4.3rem);
   letter-spacing: 0.01em;
   text-shadow: 0 2px 18px rgba(10, 32, 16, 0.14);
+}
+
+.site-title {
+  /* Réglages rapides du logo dans le mot */
+  --site-title-logo-size: 1em;
+  --site-title-logo-space-left: -0.65rem;
+  --site-title-logo-space-right: -0.75rem;
+  --site-title-logo-offset-y: 0.12em;
+}
+
+.site-title-visual {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  column-gap: 0;
+  row-gap: 0.08em;
+}
+
+.site-title-part {
+  white-space: nowrap;
+}
+
+.site-title-logo-wrap {
+  display: inline-flex;
+  align-items: center;
+  margin-left: var(--site-title-logo-space-left);
+  margin-right: var(--site-title-logo-space-right);
+}
+
+.site-title-logo {
+  flex: 0 0 auto;
+  width: var(--site-title-logo-size);
+  height: auto;
+  display: block;
+  transform: translateY(var(--site-title-logo-offset-y));
 }
 
 .intro-line {
@@ -346,20 +371,17 @@ h1 {
     padding-top: 2.75rem;
   }
 
-  .page-logo {
-    position: relative;
-    display: block;
-    top: auto;
-    right: auto;
-    width: clamp(8.5rem, 42vw, 11rem);
-    margin: -1.4rem auto 0.85rem;
-    z-index: 0;
-  }
-
   .intro {
     padding-top: 1rem;
     padding-bottom: 2.2rem;
     padding-right: 0;
+  }
+
+  .site-title {
+    --site-title-logo-size: 0.82em;
+    --site-title-logo-space-left: 0;
+    --site-title-logo-space-right: 0;
+    font-size: clamp(2.15rem, 10.8vw, 3rem);
   }
 
   .reading-flow {
