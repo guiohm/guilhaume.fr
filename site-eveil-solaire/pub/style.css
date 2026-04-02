@@ -31,17 +31,18 @@
 }
 
 :root {
-  --bg-base: #1b813e;
-  --panel-bg: rgba(8, 36, 16, 0.36);
+  --bg-base: #176e38;
+  --panel-bg: rgba(8, 27, 13, 0.48);
+  --panel-bg-strong: rgba(7, 24, 12, 0.58);
   --text-main: #ffffff;
-  --text-muted: rgba(248, 248, 242, 0.78);
-  --line-soft: rgba(235, 247, 220, 0.14);
-  --accent: #ebf7dc;
-  --shadow: rgba(7, 26, 13, 0.22);
-  --content-width: 42rem;
+  --text-soft: rgba(255, 255, 255, 0.96);
+  --text-muted: rgba(245, 248, 240, 0.76);
+  --line-soft: rgba(235, 247, 220, 0.12);
+  --accent: #edf5dd;
+  --shadow: rgba(6, 21, 11, 0.18);
+  --content-width: 43rem;
   --font-body: "Alegreya Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
   --font-title: "Marcellus", Georgia, "Times New Roman", serif;
-  --font-title-weight: 400;
 }
 
 * {
@@ -53,36 +54,34 @@ html {
 }
 
 body {
-  --sunrays-width: min(62rem, 118vw);
-  --sunrays-y: clamp(-15rem, calc(var(--sunrays-width) * -0.21), -8rem);
-  position: relative;
+  --sunrays-width: min(60rem, 112vw);
+  --sunrays-y: clamp(-14rem, calc(var(--sunrays-width) * -0.2), -8rem);
   margin: 0;
   min-height: 100vh;
   font-family: var(--font-body);
-  line-height: 1.4;
+  line-height: 1.45;
   color: var(--text-main);
   background-color: var(--bg-base);
   background-image:
     radial-gradient(
-      ellipse 34rem 22rem at 88% 2%,
-      rgb(255 223 140 / 0.30) 0%,
-      rgb(255 196 92 / 0.16) 18%,
-      rgb(255 196 92 / 0.06) 34%,
+      ellipse 30rem 18rem at 87% 3%,
+      rgb(255 221 135 / 0.18) 0%,
+      rgb(255 196 92 / 0.09) 20%,
+      rgb(255 196 92 / 0.03) 34%,
       rgb(255 196 92 / 0) 56%
     ),
     radial-gradient(
-      ellipse 56rem 36rem at 94% -6%,
-      rgb(255 244 190 / 0.10) 0%,
-      rgb(255 244 190 / 0) 52%
+      ellipse 54rem 32rem at 92% -5%,
+      rgb(255 244 190 / 0.06) 0%,
+      rgb(255 244 190 / 0) 54%
     ),
     linear-gradient(
-      135deg,
-      rgb(255 210 120 / 0.06) 0%,
-      rgb(255 210 120 / 0.00) 18%,
-      rgb(0 0 0 / 0.08) 62%,
-      rgb(0 0 0 / 0.18) 100%
+      180deg,
+      rgb(3 12 6 / 0.08) 0%,
+      rgb(3 12 6 / 0.18) 40%,
+      rgb(3 12 6 / 0.22) 100%
     ),
-    linear-gradient(rgb(27 129 62 / 0.88), rgb(27 129 62 / 0.88)),
+    linear-gradient(rgb(23 110 56 / 0.92), rgb(23 110 56 / 0.94)),
     url("assets/img/sunrays-01.png");
   background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, no-repeat;
   background-position:
@@ -102,66 +101,69 @@ body {
     normal,
     normal,
     normal,
-    hard-light;
+    soft-light;
   text-rendering: optimizeLegibility;
-  overflow-x: clip; /* filet de sécurité contre les scrollbars horizontales */
+  overflow-x: clip;
 }
 
 body::before {
   content: "";
-  position: absolute;
+  position: fixed;
   inset: 0 0 auto 0;
-  height: min(44rem, 58vh);
+  height: min(40rem, 52vh);
   pointer-events: none;
   z-index: 0;
-  opacity: 0.72;
+  opacity: 0.48;
   background:
     radial-gradient(
-      ellipse 11vw 44vh at 8% -10%,
-      rgb(255 248 214 / 0.18) 0%,
-      rgb(255 229 154 / 0.09) 22%,
+      ellipse 12vw 42vh at 10% -12%,
+      rgb(255 248 214 / 0.12) 0%,
+      rgb(255 229 154 / 0.05) 22%,
       rgb(255 210 120 / 0) 64%
     ),
     radial-gradient(
-      ellipse 9vw 48vh at 24% -14%,
-      rgb(255 244 190 / 0.17) 0%,
-      rgb(255 223 140 / 0.08) 24%,
-      rgb(255 210 120 / 0) 66%
-    ),
-    radial-gradient(
-      ellipse 13vw 58vh at 50% -18%,
-      rgb(255 248 214 / 0.26) 0%,
-      rgb(255 226 150 / 0.12) 22%,
+      ellipse 14vw 52vh at 50% -18%,
+      rgb(255 248 214 / 0.16) 0%,
+      rgb(255 226 150 / 0.07) 22%,
       rgb(255 210 120 / 0) 68%
     ),
     radial-gradient(
-      ellipse 9vw 46vh at 74% -12%,
-      rgb(255 244 190 / 0.16) 0%,
-      rgb(255 223 140 / 0.08) 24%,
-      rgb(255 210 120 / 0) 64%
-    ),
-    radial-gradient(
-      ellipse 10vw 42vh at 92% -8%,
-      rgb(255 244 190 / 0.14) 0%,
-      rgb(255 223 140 / 0.06) 24%,
+      ellipse 10vw 40vh at 90% -10%,
+      rgb(255 244 190 / 0.1) 0%,
+      rgb(255 223 140 / 0.04) 24%,
       rgb(255 210 120 / 0) 60%
-    ),
-    radial-gradient(
-      ellipse 48vw 16vh at 50% -2%,
-      rgb(255 246 198 / 0.22) 0%,
-      rgb(255 225 143 / 0.10) 34%,
-      rgb(255 210 120 / 0) 72%
     );
   background-repeat: no-repeat;
 }
 
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background: linear-gradient(
+    180deg,
+    rgb(0 0 0 / 0) 0%,
+    rgb(0 0 0 / 0.04) 18%,
+    rgb(0 0 0 / 0.08) 100%
+  );
+}
+
+img {
+  max-width: 100%;
+}
+
 a {
   color: var(--accent);
+  text-decoration-color: rgba(237, 245, 221, 0.32);
+  text-underline-offset: 0.14em;
 }
 
 a:hover,
 a:focus-visible {
   color: #ffffff;
+  text-decoration-color: currentColor;
 }
 
 .page-shell {
@@ -169,27 +171,26 @@ a:focus-visible {
   z-index: 1;
   width: 100%;
   margin: 0 auto;
-  padding: 4rem 1rem 3rem;
+  padding: 4.35rem 1rem 3rem;
 }
 
-.intro {
-  width: min(100%, var(--content-width));
-  margin: 0 auto;
-  padding: 2.4rem 0 3.8rem;
-}
-
+.intro,
 .reading-flow,
 .site-footer {
   width: min(100%, var(--content-width));
   margin: 0 auto;
 }
 
+.intro {
+  padding: 2.2rem 0 3rem;
+}
+
 .site-kicker {
-  margin: 0 0 0.75rem;
+  margin: 0 0 0.8rem;
   color: var(--text-muted);
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  font-size: 0.78rem;
+  font-size: 0.76rem;
 }
 
 h1,
@@ -199,149 +200,216 @@ h3 {
   line-height: 1.2;
 }
 
-h1 {
+.site-title {
   margin: 0;
   font-family: var(--font-title);
-  font-weight: var(--font-title-weight);
-  font-size: clamp(3.45rem, 11vw, 4.9rem);
+  font-size: clamp(3.4rem, 10vw, 5rem);
   letter-spacing: 0.01em;
-  text-shadow: 0 2px 18px rgba(10, 32, 16, 0.14);
-}
-
-.site-title {
-  /* Réglages rapides du logo dans le mot */
-  --site-title-logo-size: 1em;
-  --site-title-logo-space-left: -0.9rem;
-  --site-title-logo-space-right: -0.85rem;
-  --site-title-logo-offset-y: 0.12em;
-}
-
-.site-title-visual {
-  display: inline-flex;
-  align-items: center;
-  flex-wrap: wrap;
-  column-gap: 0;
-  row-gap: 0.08em;
-}
-
-.site-title-part {
-  white-space: nowrap;
-}
-
-.site-title-logo-wrap {
-  display: inline-flex;
-  align-items: center;
-  margin-left: var(--site-title-logo-space-left);
-  margin-right: var(--site-title-logo-space-right);
-}
-
-.site-title-logo {
-  flex: 0 0 auto;
-  width: var(--site-title-logo-size);
-  height: auto;
-  display: block;
-  transform: translateY(var(--site-title-logo-offset-y));
+  text-shadow: 0 2px 18px rgba(9, 29, 14, 0.12);
 }
 
 .intro-line {
-  margin: 1.35rem 0 0;
+  margin: 1.2rem 0 0;
   max-width: 34rem;
-  font-size: 1.24rem;
-  line-height: 1.5;
+  font-size: 1.22rem;
+  line-height: 1.48;
   font-weight: 700;
-  text-align: left;
+  color: var(--text-soft);
 }
 
 .intro-line::after {
   content: "";
   display: block;
-  width: 8rem;
+  width: 7rem;
   height: 1px;
-  margin-top: 1.5rem;
+  margin-top: 1.4rem;
   background: linear-gradient(
     90deg,
-    rgb(255 255 255 / 0.30) 0%,
+    rgb(255 255 255 / 0.3) 0%,
     rgb(255 255 255 / 0.12) 70%,
     rgb(255 255 255 / 0) 100%
   );
 }
 
+.intro-subline {
+  max-width: 31rem;
+  margin: 1rem 0 0;
+  color: var(--text-muted);
+  font-size: 1.02rem;
+}
+
+.section-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem 1.2rem;
+  margin-top: 1.9rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(235, 247, 220, 0.09);
+  font-size: 0.96rem;
+}
+
+.section-nav a {
+  color: var(--text-muted);
+  text-decoration: none;
+}
+
+.section-nav a:hover,
+.section-nav a:focus-visible {
+  color: var(--text-main);
+}
+
 .reading-flow {
-  font-size: 1.3rem;
-  line-height: 1.5;
   position: relative;
+  font-size: 1.22rem;
+  line-height: 1.52;
 }
 
 .reading-flow section + section {
-  margin-top: 3.6rem;
+  margin-top: 4rem;
 }
 
 .reading-flow p {
-  margin: 0 0 1.65rem;
+  margin: 0 0 1.5rem;
   text-wrap: pretty;
   text-align: justify;
   text-justify: inter-word;
+  hyphens: auto;
 }
 
 .reading-flow h2 {
-  margin: 3.2rem 0 1rem;
+  margin: 0 0 1rem;
   font-family: var(--font-title);
-  font-weight: var(--font-title-weight);
-  font-size: 1.85rem;
+  font-size: 2rem;
+}
+
+.reading-flow h2::after {
+  content: "";
+  display: block;
+  width: 3rem;
+  height: 1px;
+  margin-top: 0.85rem;
+  background: linear-gradient(
+    90deg,
+    rgb(237 245 221 / 0.52) 0%,
+    rgb(237 245 221 / 0) 100%
+  );
 }
 
 .reading-flow h3 {
-  margin: 2.2rem 0 0.65rem;
+  margin: 0;
   font-family: var(--font-body);
-  font-size: 1.34rem;
+  font-size: 1.32rem;
   color: var(--accent);
   font-weight: 600;
 }
 
-.session-block {
-  margin-top: 2.2rem;
-  padding: 1.5rem 1.35rem;
-  background: rgba(8, 36, 16, 0.32);
-  border: 1px solid rgba(235, 247, 220, 0.12);
-  border-radius: 0.9rem;  
-  box-shadow: 0 10px 24px rgba(7, 26, 13, 0.10);
-  backdrop-filter: blur(2px);
-}
-
-.session-block h3 {
-  margin-top: 0;
-}
-
-.session-block p:last-child {
-  margin-bottom: 0;
-}
-
-.transition-line {
-  margin-top: 2.2rem;
-  font-style: italic;
-}
-
 .lead-paragraph {
-  max-width: 36rem;
-  margin-bottom: 1.9rem;
-  color: rgba(255, 255, 255, 0.96);
+  max-width: 37rem;
+  margin-bottom: 1.8rem;
+  color: var(--text-soft);
 }
 
-.contact-placeholder {
+.section-intro {
+  max-width: 38rem;
+  color: var(--text-soft);
+}
+
+.session-block,
+.contact-card,
+.info-card,
+.legal-card {
+  background: var(--panel-bg-strong);
+  border: 1px solid var(--line-soft);
+  border-radius: 0.95rem;
+  box-shadow: 0 10px 24px var(--shadow);
+}
+
+.session-block {
+  margin-top: 2rem;
+  padding: 1.35rem 1.3rem;
+}
+
+.session-summary {
+  margin-top: 0.75rem;
+  color: rgba(255, 255, 255, 0.94);
+  font-weight: 600;
+}
+
+.session-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem 1rem;
+  margin-bottom: 1.1rem;
+  font-size: 0.98rem;
   color: var(--text-muted);
 }
 
-.contact-card {
-  padding: 1.35rem 1.25rem;
-  background: rgba(8, 36, 16, 0.32);
-  border: 1px solid rgba(235, 247, 220, 0.12);
-  border-radius: 0.9rem;
-  box-shadow: 0 10px 24px rgba(7, 26, 13, 0.10);
-  backdrop-filter: blur(2px);
+.session-meta span {
+  padding: 0.1rem 0;
 }
 
-.contact-card p:last-child {
+.session-block p:last-child,
+.contact-card p:last-child,
+.info-card p:last-child,
+.legal-card p:last-child {
   margin-bottom: 0;
+}
+
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.info-card {
+  padding: 1.15rem 1.1rem;
+}
+
+.info-card h3 {
+  margin-bottom: 0.55rem;
+}
+
+.info-card p {
+  margin: 0;
+  text-align: left;
+  text-justify: auto;
+}
+
+.contact-card {
+  padding: 1.35rem 1.3rem;
+}
+
+.contact-card p {
+  text-align: left;
+  text-justify: auto;
+}
+
+.contact-note {
+  color: var(--text-muted);
+  font-size: 1rem;
+}
+
+.site-footer {
+  margin-top: 4.25rem;
+  padding-top: 1.45rem;
+  border-top: 1px solid var(--line-soft);
+  color: var(--text-muted);
+  font-size: 0.94rem;
+}
+
+.site-footer nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 1.5rem;
+}
+
+.site-footer a {
+  text-decoration: none;
+}
+
+.site-footer a:hover,
+.site-footer a:focus-visible {
+  text-decoration: underline;
 }
 
 .legal-page-shell {
@@ -349,12 +417,12 @@ h1 {
 }
 
 .legal-page {
-  width: min(100%, 36rem);
+  width: min(100%, 38rem);
 }
 
 .legal-page h1 {
-  margin-bottom: 0.8rem;
-  font-size: clamp(2.3rem, 7vw, 3.2rem);
+  margin-bottom: 0.75rem;
+  font-size: clamp(2.35rem, 7vw, 3.2rem);
 }
 
 .legal-intro {
@@ -366,15 +434,6 @@ h1 {
 
 .legal-card {
   padding: 1.35rem 1.25rem;
-  background: var(--panel-bg);
-  border: 1px solid var(--line-soft);
-  border-radius: 0.9rem;
-  box-shadow: 0 12px 28px rgba(7, 26, 13, 0.12);
-  backdrop-filter: blur(2px);
-}
-
-.legal-card p:last-child {
-  margin-bottom: 0;
 }
 
 .legal-list {
@@ -405,29 +464,6 @@ h1 {
   text-justify: auto;
 }
 
-.legal-back a {
-  text-decoration: none;
-}
-
-.legal-back a:hover,
-.legal-back a:focus-visible {
-  text-decoration: underline;
-}
-
-.site-footer {
-  margin-top: 4rem;
-  padding-top: 1.5rem;
-  border-top: 1px solid var(--line-soft);
-  color: var(--text-muted);
-  font-size: 0.96rem;
-}
-
-.site-footer nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1rem 1.5rem;
-}
-
 .sr-only {
   position: absolute;
   width: 1px;
@@ -447,63 +483,85 @@ h1 {
       0 0,
       0 0,
       0 0,
-      center -3rem;
+      center -2rem;
     background-size:
       100% 100%,
       100% 100%,
       100% 100%,
       100% 100%,
-      135% auto;
+      132% auto;
   }
 
   .page-shell {
-    padding-right: 0.75rem;
-    padding-left: 0.75rem;
-    padding-top: 2.75rem;
+    padding: 2.8rem 0.8rem 2.4rem;
   }
 
   .intro {
-    padding-top: 1rem;
-    padding-bottom: 2.2rem;
-    padding-right: 0;
+    padding: 1rem 0 2.2rem;
   }
 
-.site-title {
-    --site-title-logo-size: 1em;
-    --site-title-logo-space-left: -0.55rem;
-    --site-title-logo-space-right: -0.55rem;
-    font-size: clamp(2.45rem, 12vw, 3.5rem);
+  .site-title {
+    font-size: clamp(2.55rem, 12vw, 3.65rem);
+  }
+
+  .intro-line {
+    font-size: 1.06rem;
+  }
+
+  .intro-subline {
+    font-size: 0.96rem;
+  }
+
+  .section-nav {
+    gap: 0.45rem 0.9rem;
+    font-size: 0.93rem;
   }
 
   .reading-flow {
     font-size: 1.04rem;
-    line-height: 1.4;
+    line-height: 1.44;
   }
 
-  .session-block {
-    padding: 1.2rem 1rem;
-    border-radius: 0.75rem;
+  .reading-flow p {
+    text-align: left;
+    text-justify: auto;
   }
 
-  .contact-card {
-    padding: 1.1rem 0.95rem;
-    border-radius: 0.75rem;
-  }
-
-  .intro-line {
-    font-size: 1.04rem;
-  }
-
-  .lead-paragraph {
-    margin-bottom: 1.7rem;
+  .reading-flow section + section {
+    margin-top: 3.25rem;
   }
 
   .reading-flow h2 {
-    font-size: 1.65rem;
+    font-size: 1.72rem;
   }
 
   .reading-flow h3 {
-    font-size: 1.22rem;
+    font-size: 1.18rem;
+  }
+
+  .session-block,
+  .contact-card,
+  .info-card,
+  .legal-card {
+    border-radius: 0.8rem;
+  }
+
+  .session-block,
+  .contact-card,
+  .legal-card {
+    padding: 1.1rem 0.95rem;
+  }
+
+  .info-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .info-card {
+    padding: 1rem 0.95rem;
+  }
+
+  .session-meta {
+    font-size: 0.92rem;
   }
 
   .legal-page-shell {
@@ -512,10 +570,5 @@ h1 {
 
   .legal-page h1 {
     font-size: clamp(2rem, 9vw, 2.6rem);
-  }
-
-  .legal-card {
-    padding: 1.1rem 0.95rem;
-    border-radius: 0.75rem;
   }
 }

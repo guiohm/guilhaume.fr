@@ -9,7 +9,7 @@
 
 ### Sources importantes
 
-- Contenu éditorial source : `content/site-internet.md`
+- Contenu éditorial source : `content/source-editoriale.md`
 - Fichiers publics servis : `pub/`
 - Notes projet / déploiement : `README.md`
 
