@@ -1,0 +1,32 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+ROOT_DIR="$(cd "$(dirname "$0")" && pwd)"
+VENV_DIR="$ROOT_DIR/.venv"
+PUB_DIR="$ROOT_DIR/pub"
+BACKEND_APP="$ROOT_DIR/backend/app.py"
+
+if [ ! -d "$VENV_DIR" ]; then
+  echo "Environnement virtuel introuvable : $VENV_DIR" >&2
+  exit 1
+fi
+
+source "$VENV_DIR/bin/activate"
+
+echo "Lancement du serveur statique sur http://127.0.0.1:8130"
+python -m http.server 8130 --directory "$PUB_DIR" &
+HTTP_PID=$!
+
+cleanup() {
+  kill "$HTTP_PID" "$FLASK_PID" 2>/dev/null || true
+}
+
+trap cleanup EXIT INT TERM
+
+echo "Lancement du backend Flask sur http://127.0.0.1:5000"
+MAIL_TRANSPORT=console python "$BACKEND_APP" &
+FLASK_PID=$!
+
+echo "Serveurs lancés. Ctrl+C pour arrêter."
+wait "$HTTP_PID" "$FLASK_PID"

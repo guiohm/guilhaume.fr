@@ -207,8 +207,34 @@
             Si vous vous reconnaissez dans cette approche, vous pouvez me laisser un message pour ouvrir un premier échange.
           </p>
 
-          <p><strong>Adresse e-mail</strong> · à compléter</p>
-          <p><strong>Téléphone</strong> · à compléter</p>
+          <form class="contact-form" id="contact-form" action="http://127.0.0.1:5000/api/contact" method="post" novalidate>
+            <input type="hidden" name="form_started_at" id="contact-form-started-at">
+            <input type="hidden" name="csrf_token" id="contact-csrf-token">
+
+            <div class="form-field form-field-honeypot" aria-hidden="true">
+              <label for="contact-website">Site web</label>
+              <input id="contact-website" name="website" type="text" autocomplete="off" tabindex="-1">
+            </div>
+
+            <div class="form-field">
+              <label for="contact-nom">Nom</label>
+              <input id="contact-nom" name="nom" type="text" autocomplete="name" minlength="2" maxlength="120" required>
+            </div>
+
+            <div class="form-field">
+              <label for="contact-email">E-mail</label>
+              <input id="contact-email" name="email" type="email" autocomplete="email" maxlength="120" required>
+            </div>
+
+            <div class="form-field">
+              <label for="contact-message">Message</label>
+              <textarea id="contact-message" name="message" rows="6" minlength="10" maxlength="5000" required></textarea>
+            </div>
+
+            <button class="form-submit" type="submit">Envoyer le message</button>
+            <p class="form-feedback" id="contact-feedback" role="status" aria-live="polite"></p>
+          </form>
+
           <p class="contact-note">Un premier échange permet de sentir simplement si un accompagnement est juste.</p>
         </div>
       </section>
@@ -221,5 +247,6 @@
       </nav>
     </footer>
   </div>
+  <script src="contact-form.js"></script>
 </body>
 </html>
