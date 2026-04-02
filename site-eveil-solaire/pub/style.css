@@ -39,7 +39,6 @@
   --accent: #ebf7dc;
   --shadow: rgba(7, 26, 13, 0.22);
   --content-width: 42rem;
-  --header-width: 50rem;
   --font-body: "Alegreya Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
   --font-title: "Marcellus", Georgia, "Times New Roman", serif;
   --font-title-weight: 400;
@@ -174,14 +173,9 @@ a:focus-visible {
 }
 
 .intro {
-  --intro-offset: clamp(
-    0px,
-    calc((100% - var(--content-width)) / 2),
-    calc((var(--header-width) - var(--content-width)) / 2)
-  );
-  width: min(100%, var(--header-width));
+  width: min(100%, var(--content-width));
   margin: 0 auto;
-  padding: 2.4rem 0 3.8rem var(--intro-offset);
+  padding: 2.4rem 0 3.8rem;
 }
 
 .reading-flow,
@@ -251,11 +245,11 @@ h1 {
 
 .intro-line {
   margin: 1.35rem 0 0;
+  max-width: 34rem;
   font-size: 1.24rem;
   line-height: 1.5;
   font-weight: 700;
-  text-align: justify;
-  text-wrap: balance;
+  text-align: left;
 }
 
 .intro-line::after {
@@ -279,7 +273,7 @@ h1 {
 }
 
 .reading-flow section + section {
-  margin-top: 3.25rem;
+  margin-top: 3.6rem;
 }
 
 .reading-flow p {
@@ -307,10 +301,10 @@ h1 {
 .session-block {
   margin-top: 2.2rem;
   padding: 1.5rem 1.35rem;
-  background: var(--panel-bg);
-  border: 1px solid var(--line-soft);
+  background: rgba(8, 36, 16, 0.32);
+  border: 1px solid rgba(235, 247, 220, 0.12);
   border-radius: 0.9rem;  
-  box-shadow: 0 12px 28px rgba(7, 26, 13, 0.12);
+  box-shadow: 0 10px 24px rgba(7, 26, 13, 0.10);
   backdrop-filter: blur(2px);
 }
 
@@ -323,12 +317,31 @@ h1 {
 }
 
 .transition-line {
-  margin-top: 2rem;
+  margin-top: 2.2rem;
   font-style: italic;
+}
+
+.lead-paragraph {
+  max-width: 36rem;
+  margin-bottom: 1.9rem;
+  color: rgba(255, 255, 255, 0.96);
 }
 
 .contact-placeholder {
   color: var(--text-muted);
+}
+
+.contact-card {
+  padding: 1.35rem 1.25rem;
+  background: rgba(8, 36, 16, 0.32);
+  border: 1px solid rgba(235, 247, 220, 0.12);
+  border-radius: 0.9rem;
+  box-shadow: 0 10px 24px rgba(7, 26, 13, 0.10);
+  backdrop-filter: blur(2px);
+}
+
+.contact-card p:last-child {
+  margin-bottom: 0;
 }
 
 .legal-page-shell {
@@ -472,8 +485,17 @@ h1 {
     border-radius: 0.75rem;
   }
 
+  .contact-card {
+    padding: 1.1rem 0.95rem;
+    border-radius: 0.75rem;
+  }
+
   .intro-line {
     font-size: 1.04rem;
+  }
+
+  .lead-paragraph {
+    margin-bottom: 1.7rem;
   }
 
   .reading-flow h2 {
