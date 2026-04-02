@@ -331,6 +331,76 @@ h1 {
   color: var(--text-muted);
 }
 
+.legal-page-shell {
+  padding-top: 5rem;
+}
+
+.legal-page {
+  width: min(100%, 36rem);
+}
+
+.legal-page h1 {
+  margin-bottom: 0.8rem;
+  font-size: clamp(2.3rem, 7vw, 3.2rem);
+}
+
+.legal-intro {
+  margin-bottom: 1.5rem;
+  color: var(--text-muted);
+  font-size: 1.02rem;
+  text-align: left;
+}
+
+.legal-card {
+  padding: 1.35rem 1.25rem;
+  background: var(--panel-bg);
+  border: 1px solid var(--line-soft);
+  border-radius: 0.9rem;
+  box-shadow: 0 12px 28px rgba(7, 26, 13, 0.12);
+  backdrop-filter: blur(2px);
+}
+
+.legal-card p:last-child {
+  margin-bottom: 0;
+}
+
+.legal-list {
+  margin: 0;
+}
+
+.legal-list > div + div {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line-soft);
+}
+
+.legal-list dt {
+  margin: 0 0 0.2rem;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.legal-list dd {
+  margin: 0;
+  text-align: left;
+}
+
+.reading-flow p.legal-back {
+  margin: 1rem 0 0;
+  font-size: 1rem;
+  text-align: left;
+  text-justify: auto;
+}
+
+.legal-back a {
+  text-decoration: none;
+}
+
+.legal-back a:hover,
+.legal-back a:focus-visible {
+  text-decoration: underline;
+}
+
 .site-footer {
   margin-top: 4rem;
   padding-top: 1.5rem;
@@ -412,5 +482,18 @@ h1 {
 
   .reading-flow h3 {
     font-size: 1.22rem;
+  }
+
+  .legal-page-shell {
+    padding-top: 3.2rem;
+  }
+
+  .legal-page h1 {
+    font-size: clamp(2rem, 9vw, 2.6rem);
+  }
+
+  .legal-card {
+    padding: 1.1rem 0.95rem;
+    border-radius: 0.75rem;
   }
 }
